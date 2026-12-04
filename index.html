@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f5132">
+  <title>Frugal AI 2026 — Assistant Hybride (Cloud + Hors-Ligne)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot" aria-hidden="true"></span>
+      <span data-i18n="app_title">Portail National Sobre — Frugal AI 2026</span>
+    </div>
+
+    <div class="controls">
+      <div id="net-badge" class="badge badge-online" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="net-text">En ligne</span>
+      </div>
+      <button type="button" id="toggle-offline-btn" class="sim-btn" aria-pressed="false" data-i18n="sim_off">⚡ Simuler coupure</button>
+      <button type="button" id="theme-btn" class="icon-btn" aria-label="Activer le thème sombre">☾</button>
+
+      <div class="lang-switch" role="group" aria-label="Langue" data-i18n-aria="lang_group">
+        <button type="button" class="lang-btn active" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="ar" lang="ar" aria-pressed="false">عربي</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <h1 data-i18n="hero_title">Assistant citoyen hybride : IA en ligne + moteur local sans Internet</h1>
+      <p data-i18n="hero_sub">Connecté, il répond à tous les sujets grâce à l'IA. En cas de coupure ou d'erreur, il bascule instantanément sur le moteur local embarqué, sans rien perdre de la conversation.</p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Sections" data-i18n-aria="tabs_label">
+      <button type="button" id="tab-chat" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-chat" data-tab="panel-chat" data-i18n="tab_chat">Assistant Hybride</button>
+      <button type="button" id="tab-trans" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-trans" tabindex="-1" data-tab="panel-trans" data-i18n="tab_trans">Transparence & Sobriété</button>
+      <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+    </div>
+
+    <section id="panel-chat" class="panel active" role="tabpanel" aria-labelledby="tab-chat">
+      <div class="suggestions-bar">
+        <span class="small-label" data-i18n="sug_label">Exemples de questions :</span>
+        <div id="chips-box" class="chips"></div>
+      </div>
+
+      <div class="chat-shell">
+        <div class="chat-head">
+          <h2 class="chat-title" data-i18n="chat_title">Conversation</h2>
+          <div class="chat-tools">
+            <label class="persist-label">
+              <input type="checkbox" id="persist-toggle">
+              <span data-i18n="persist_label">Mémoriser sur cet appareil</span>
+            </label>
+            <button type="button" id="new-chat-btn" class="tool-btn" data-i18n="new_chat">Nouvelle conversation</button>
+          </div>
+        </div>
+
+        <div class="chat-stage">
+          <div id="chat-log" class="chat-log" role="log" tabindex="0" aria-label="Historique de la conversation" data-i18n-aria="chat_log_label"></div>
+          <button type="button" id="scroll-btn" class="scroll-btn" aria-label="Descendre en bas" data-i18n-aria="scroll_down" aria-hidden="true" tabindex="-1">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <form id="chat-form" class="composer" autocomplete="off">
+          <label class="sr-only" for="user-input" data-i18n="input_label">Votre message</label>
+          <textarea id="user-input" rows="1" maxlength="2000" enterkeyhint="send"></textarea>
+          <button type="submit" id="send-btn" class="send-btn" data-mode="send">
+            <span id="send-label" data-i18n="btn_send">Envoyer</span>
+          </button>
+        </form>
+        <p class="composer-hint" data-i18n="composer_hint">Entrée pour envoyer, Maj+Entrée pour un saut de ligne.</p>
+      </div>
+
+      <h2 class="section-title" data-i18n="sec_title">Rubriques du Portail</h2>
+      <div class="cards" id="cards-grid">
+        <div class="card" id="sec-education" data-cat="education" role="button" tabindex="0">
+          <h3 data-i18n="s_edu">Enseignement Supérieur & Licences</h3>
+          <p data-i18n="s_edu_d">Universités, informatique de gestion, génie logiciel et bourses.</p>
+        </div>
+        <div class="card" id="sec-administration" data-cat="administration" role="button" tabindex="0">
+          <h3 data-i18n="s_admin">État Civil & Documents</h3>
+          <p data-i18n="s_admin_d">CIN, passeport, extraits de naissance et légalisation.</p>
+        </div>
+        <div class="card" id="sec-sante" data-cat="sante" role="button" tabindex="0">
+          <h3 data-i18n="s_sante">Santé & Urgences</h3>
+          <p data-i18n="s_sante_d">Numéros d'urgence (190 / 198), soins et couverture médicale.</p>
+        </div>
+        <div class="card" id="sec-transport" data-cat="transport" role="button" tabindex="0">
+          <h3 data-i18n="s_trans">Mobilité & Transport</h3>
+          <p data-i18n="s_trans_d">Abonnements scolaires, tarifs réduits et lignes régionales.</p>
+        </div>
+        <div class="card" id="sec-emploi" data-cat="emploi" role="button" tabindex="0">
+          <h3 data-i18n="s_emp">Emploi, Stages & Numérique</h3>
+          <p data-i18n="s_emp_d">Stages PFE, entrepreneuriat, freelance et services en ligne.</p>
+        </div>
+        <div class="card" id="sec-environnement" data-cat="environnement" role="button" tabindex="0">
+          <h3 data-i18n="s_env">Agriculture & Ressources</h3>
+          <p data-i18n="s_env_d">Gestion de l'eau, subventions irrigation et météo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-trans" class="panel" role="tabpanel" aria-labelledby="tab-trans">
+      <div class="trans-card">
+        <h2 class="trans-title" data-i18n="t_title">Transparence, Sobriété & Limites</h2>
+        <p class="trans-desc" data-i18n="t_desc">
+          Architecture frugale adaptative : 0 octet réseau hors-ligne, IA en ligne uniquement lorsque la connexion est active.
+        </p>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <strong id="m-size">-- Ko</strong>
+            <span data-i18n="m1">Poids total embarqué</span>
+          </div>
+          <div class="metric">
+            <strong id="m-last-ms">0.0 ms</strong>
+            <span data-i18n="m2">Dernière latence</span>
+          </div>
+          <div class="metric">
+            <strong id="m-queries">0</strong>
+            <span data-i18n="m3">Messages traités</span>
+          </div>
+          <div class="metric">
+            <strong id="m-mode-stat">Local 100%</strong>
+            <span data-i18n="m4">Moteur actif</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th1">Composant</th>
+                <th data-i18n="th2">Rôle</th>
+                <th data-i18n="th3">Poids</th>
+              </tr>
+            </thead>
+            <tbody id="audit-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sr-status" class="sr-only" aria-live="polite"></div>
+
+  <!-- Configuration du Cloud.
+       apiEndpoint : URL de VOTRE proxy serveur (ex. "/api/chat"). Laissez "" pour un mode 100 % local.
+       Ne placez JAMAIS de clé API dans ce fichier ni dans app.js. -->
+  <script>
+    window.FRUGAL_CONFIG = {
+      apiEndpoint: "",       // ex. "/api/chat" ou "https://mon-proxy.exemple.workers.dev/chat"
+      timeoutMs: 20000,      // délai max avant repli sur le moteur local
+      historyTurns: 8        // nombre d'échanges envoyés comme contexte
+    };
+  </script>
+  <script src="kb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
